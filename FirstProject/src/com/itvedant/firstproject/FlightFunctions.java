@@ -7,7 +7,7 @@ public class FlightFunctions {
 	static String airlineName;
 	static byte noOfPassengers;
 	static double ticketPrice = 3499.50;
-	static double bookingPrice, finalTicketPrice;
+	static double bookingPrice , finalTicketPrice;
 	static boolean bookingStatus = false;
 	static String passengerCategory;
 	static double discount = 0.0;
@@ -15,49 +15,70 @@ public class FlightFunctions {
 	static void setBookingDetails() {
 		Scanner sc = new Scanner(System.in);
 		
-		System.out.println("Please Enter the details: ");
-		System.out.print("\nAirline Name: ");
+		System.out.println("Please Enter Details: ");
+		System.out.println("Airline Name: ");
 		airlineName = sc.next();
-		System.out.print("\nFrom: ");
+		System.out.println("Source: ");
 		source = sc.next();
-		System.out.print("\nTo: ");
+		System.out.println("Destination");
 		destination = sc.next();
-		System.out.println("\nTicket Price per Person: "+ticketPrice);
-		System.out.print("\nPlease Enter no of Passengers: ");
+		
+		System.out.println("The ticket Price is Rs: "+ticketPrice);
+		System.out.println("Please Enter Number of Passengers: ");
 		noOfPassengers = sc.nextByte();
-		System.out.print("\nEnter the passenger category as 'regular', 'student', 'armed forces':");
+		
+		System.out.println("Please Enter the passenger category as 'regular' or 'student' or 'armed forces'? ");
 		sc.nextLine();
 		passengerCategory = sc.nextLine();
+		
+		if(noOfPassengers > 0 && noOfPassengers <=5) {
+			bookingPrice = noOfPassengers * ticketPrice;
+			switch(passengerCategory) {
+			case "regular": discount = 5.0;
+							break;
+			case "student": discount = 10.0;
+							break;
+			case "armed forces": discount = 20.0;
+								break;
+			default: System.err.println("Please provide valid Category");
+			}
+			bookingStatus = true;
+			System.out.println("Thank you for Providing Details.");		
+		}else {
+			System.err.println("Your Booking cannot be processed, as a number of passengers must be 1 to 5.");
+			bookingPrice = 0;
+		}
 		bookingPrice = noOfPassengers * ticketPrice;
 		bookingStatus = true;
-		System.out.println("\nThank You For Providing Details.");
+		System.out.println("Thank You For Providing Details !");
 		sc.close();
 		
 	}
 	
 	static double calculateFinalTicketFare(double percent) {
-		discount = percent;
-		double amountToPay = bookingPrice - bookingPrice * discount/100;
+		//discount = percent;
+		double amountToPay = bookingPrice - bookingPrice * discount / 100;
 		return amountToPay;
-	} 
-	
-	static void displayBookingDetails() {
-		System.out.println("---------------");
-		System.out.println("Booking Details: ");
-		System.out.println("Airline Name: "+airlineName);
-		System.out.println("From: "+source);
-		System.out.println("To: "+destination);
-		System.out.println("No of passengers: "+noOfPassengers);
-		System.out.println("After "+discount+" % discount the total booking amount is Rs."+finalTicketPrice);
 	}
 	
+	static void displayBookingDetails() {
+		System.out.println("------------------");
+		System.out.println("The Flight Booking Details are as Follow:");
+		System.out.println("AirLine Name: "+airlineName);
+		System.out.println("Source: "+source);
+		System.out.println("Destionation: "+destination);
+		System.out.println("Number of Passengers: "+noOfPassengers);
+		System.out.println("After "+discount+" % discount , the total amount is Rs."+finalTicketPrice);
+	}
 	public static void main(String[] args) {
 		setBookingDetails();
 		finalTicketPrice = calculateFinalTicketFare(5.0);
-		System.out.println("You Need To Pay rupees Rs."+finalTicketPrice);
-		bookingStatus = true;
-		System.out.println("Your Booking is Confirmed !");
-		displayBookingDetails();
-		
+		if(bookingStatus) {
+			System.out.println("You need to Pay rupees Rs."+finalTicketPrice);
+			bookingStatus = true;
+			System.out.println("Your Booking is Confirmed");
+			displayBookingDetails();
+		}
 	}
+	
 }
